@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="p-5 mb-4 bg-light rounded-3">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold">Equipment Management System</h1>
+                <p class="col-md-8 fs-4">
+                    Manage your equipment, track changes, and collaborate with team members.
+                    Upload images, documents, and monitor all activities.
+                </p>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('add_equipment') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-plus-circle"></i> Add Equipment
+                </a>
+                {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-success btn-lg">
+                    <i class="bi bi-person-plus"></i> Get Started
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg ms-2">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-tools display-1 text-primary"></i>
+                <h5 class="card-title mt-3">Equipment Management</h5>
+                <p class="card-text">Add, edit, and manage your equipment with images and documents.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-image display-1 text-success"></i>
+                <h5 class="card-title mt-3">Gallery Management</h5>
+                <p class="card-text">Upload multiple images for each equipment item.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-clock-history display-1 text-info"></i>
+                <h5 class="card-title mt-3">Tracability</h5>
+                <p class="card-text">Track all changes and activities on your equipment.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if equipment_list %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h3>Recent Equipment</h3>
+        <hr>
+    </div>
+</div>
+<div class="row">
+    {% for equipment in equipment_list %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if equipment.image %}
+            <img src="{{ url_for('static', filename=equipment.image) }}" class="card-img-top" alt="{{ equipment.name }}">
+            {% else %}
+            <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No image">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ equipment.name }}</h5>
+                <p class="card-text">{{ equipment.description[:100] }}...</p>
+                <p class="text-muted small">
+                    <i class="bi bi-clock"></i> Added: {{ equipment.created_at.strftime('%Y-%m-%d') }}
+                </p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <a href="{{ url_for('equipment_detail', id=equipment.id) }}" class="btn btn-sm btn-outline-primary">
+                    <i class="bi bi-eye"></i> View Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div class="text-center mt-3">
+    <a href="{{ url_for('equipment_list') }}" class="btn btn-outline-primary">View All Equipment</a>
+</div>
+{% endif %}
+{% endblock %}
